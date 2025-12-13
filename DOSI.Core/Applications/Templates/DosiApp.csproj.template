@@ -1,0 +1,43 @@
+<!-- 
+  DOSI Application Project Template
+  
+  To use this template:
+  1. Copy this file to your project folder as "YourAppName.csproj"
+  2. Update the paths to DOSI.Core.dll
+  3. Run: dotnet build
+-->
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Library</OutputType>
+    
+    <!-- Your application info -->
+    <AssemblyName>MyDosiApp</AssemblyName>
+    <RootNamespace>MyDosiApp</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Your Name</Authors>
+    <Description>A DOSI application</Description>
+  </PropertyGroup>
+
+  <!-- Avalonia packages (required) -->
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.2" />
+  </ItemGroup>
+
+  <!-- Reference to DOSI.Core -->
+  <ItemGroup>
+    <!-- Option 1: Reference the DLL directly -->
+    <Reference Include="DOSI.Core">
+      <HintPath>path/to/DOSI.Core.dll</HintPath>
+    </Reference>
+    
+    <!-- Option 2: If DOSI.Core is a project in the same solution -->
+    <!-- <ProjectReference Include="../DOSI.Core/DOSI.Core.csproj" /> -->
+  </ItemGroup>
+
+</Project>
+

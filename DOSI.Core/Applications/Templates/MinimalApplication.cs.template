@@ -1,0 +1,54 @@
+// ============================================================================
+// MINIMAL DOSI APPLICATION - Quick Start Template
+// Copy this entire file to get started quickly!
+// ============================================================================
+
+using Avalonia.Controls;
+using Avalonia.Media;
+using DOSI.Core.Applications;
+using DOSI.Core.Windowing;
+
+namespace MyApp;
+
+/// <summary>
+/// Minimal DOSI application - just inherit from DosiApplicationBase
+/// </summary>
+public class MyMinimalApp : DosiApplicationBase
+{
+    public override string AppId => "com.example.minimalapp";
+    public override string Name => "My Minimal App";
+
+    public override IDosiApplicationInstance CreateInstance()
+    {
+        return new MinimalAppInstance(this);
+    }
+}
+
+public class MinimalAppInstance : DosiApplicationInstanceBase
+{
+    private readonly DosiWindow _window;
+
+    public MinimalAppInstance(IDosiApplication app) : base(app)
+    {
+        _window = new DosiWindow
+        {
+            WindowTitle = "My Minimal App",
+            Width = 400,
+            Height = 300,
+            WindowContent = new TextBlock
+            {
+                Text = "Hello, DOSI!",
+                FontSize = 24,
+                Foreground = Brushes.Black,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+            }
+        };
+    }
+
+    public override DosiWindow MainWindow => _window;
+}
+
+// To register: ApplicationManager.Instance.RegisterApplication<MyMinimalApp>();
+// To launch:   ApplicationManager.Instance.LaunchApplication("com.example.minimalapp");
+

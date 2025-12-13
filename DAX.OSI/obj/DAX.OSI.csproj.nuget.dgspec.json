@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/tyler/Desktop/DAX.OSI - Master Source/DAX.OSI/DAX.OSI.csproj": {}
+  },
+  "projects": {
+    "/home/tyler/Desktop/DAX.OSI - Master Source/DAX.OSI/DAX.OSI.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/tyler/Desktop/DAX.OSI - Master Source/DAX.OSI/DAX.OSI.csproj",
+        "projectName": "DAX.OSI",
+        "projectPath": "/home/tyler/Desktop/DAX.OSI - Master Source/DAX.OSI/DAX.OSI.csproj",
+        "packagesPath": "/home/tyler/.nuget/packages/",
+        "outputPath": "/home/tyler/Desktop/DAX.OSI - Master Source/DAX.OSI/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/tyler/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/lib/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/home/tyler/Desktop/DAX.OSI - Master Source/DOSI.Core/DOSI.Core.csproj": {
+                "projectPath": "/home/tyler/Desktop/DAX.OSI - Master Source/DOSI.Core/DOSI.Core.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Avalonia": {
+              "target": "Package",
+              "version": "[11.3.9, )"
+            },
+            "Avalonia.Desktop": {
+              "target": "Package",
+              "version": "[11.3.9, )"
+            },
+            "Avalonia.Fonts.Inter": {
+              "target": "Package",
+              "version": "[11.3.9, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.112/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/tyler/Desktop/DAX.OSI - Master Source/DOSI.Core/DOSI.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/tyler/Desktop/DAX.OSI - Master Source/DOSI.Core/DOSI.Core.csproj",
+        "projectName": "DOSI.Core",
+        "projectPath": "/home/tyler/Desktop/DAX.OSI - Master Source/DOSI.Core/DOSI.Core.csproj",
+        "packagesPath": "/home/tyler/.nuget/packages/",
+        "outputPath": "/home/tyler/Desktop/DAX.OSI - Master Source/DOSI.Core/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/tyler/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/lib/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Avalonia": {
+              "target": "Package",
+              "version": "[11.3.9, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/9.0.112/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

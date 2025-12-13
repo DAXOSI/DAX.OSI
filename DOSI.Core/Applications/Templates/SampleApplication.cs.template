@@ -1,0 +1,289 @@
+// filepath: /home/tyler/Desktop/DAX.OSI - Master Source/DOSI.Core/Applications/Templates/SampleApplication.cs.template
+// ============================================================================
+// SAMPLE DOSI APPLICATION TEMPLATE
+// Copy this file to your own project and modify it to create your own app.
+// ============================================================================
+
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using DOSI.Core.Applications;
+using DOSI.Core.Windowing;
+using DOSI.Core.Controls;
+using DOSI.Core.Terminal;
+using DOSI.Core.Accent;
+
+namespace YourNamespace;
+
+// ============================================================================
+// STEP 1: Create your Application class
+// ============================================================================
+public class SampleApplication : DosiApplicationBase
+{
+    // Unique identifier - use reverse domain notation
+    public override string AppId => "com.yourcompany.sampleapp";
+    
+    // Display name shown to users
+    public override string Name => "Sample Application";
+    
+    // Brief description of your app
+    public override string Description => "A sample DOSI application template";
+    
+    // Your app version
+    public override Version Version => new(1, 0, 0);
+    
+    // Developer/company name
+    public override string Author => "Your Name";
+    
+    // Category for organization (Utilities, Productivity, Games, etc.)
+    public override string Category => "Utilities";
+    
+    // Set to false if only one instance should run at a time
+    public override bool AllowMultipleInstances => true;
+    
+    // Optional: App icon (load from resources)
+    public override Bitmap? Icon => null;
+
+    // Called when the application is first registered with DOSI
+    public override void OnLoad()
+    {
+        base.OnLoad();
+        
+        // Register terminal commands (optional)
+        TerminalManager.Instance.RegisterCommand(
+            "sample",
+            "Opens the sample application",
+            (terminal, args) =>
+            {
+                terminal.WriteSystemLine("Launching Sample Application...");
+                ApplicationManager.Instance.LaunchApplication(AppId);
+                return true;
+            }
+        );
+    }
+
+    // Called when the application is unregistered
+    public override void OnUnload()
+    {
+        // Unregister terminal commands
+        TerminalManager.Instance.UnregisterCommand("sample");
+        base.OnUnload();
+    }
+
+    // Creates a new instance of your application
+    public override IDosiApplicationInstance CreateInstance()
+    {
+        return new SampleApplicationInstance(this);
+    }
+}
+
+// ============================================================================
+// STEP 2: Create your Application Instance class
+// ============================================================================
+public class SampleApplicationInstance : DosiApplicationInstanceBase
+{
+    private readonly SampleMainWindow _mainWindow;
+
+    public SampleApplicationInstance(IDosiApplication application) : base(application)
+    {
+        _mainWindow = new SampleMainWindow();
+    }
+
+    public override DosiWindow MainWindow => _mainWindow;
+
+    protected override void OnStarted()
+    {
+        base.OnStarted();
+        // Instance has started - initialize any runtime state
+    }
+
+    protected override void OnStopped()
+    {
+        // Instance is stopping - clean up
+        base.OnStopped();
+    }
+
+    public override void OnFocused()
+    {
+        base.OnFocused();
+        // Window gained focus
+    }
+
+    public override void OnUnfocused()
+    {
+        base.OnUnfocused();
+        // Window lost focus
+    }
+}
+
+// ============================================================================
+// STEP 3: Create your Main Window
+// ============================================================================
+public class SampleMainWindow : DosiWindow
+{
+    private DosiTextBox? _inputTextBox;
+    private DosiListBox? _itemListBox;
+    private TextBlock? _statusLabel;
+
+    public SampleMainWindow()
+    {
+        // Window properties
+        WindowTitle = "Sample Application";
+        Width = 500;
+        Height = 400;
+
+        // Build the UI
+        BuildUserInterface();
+        
+        // Subscribe to theme changes (optional)
+        AccentManager.Instance.ThemeChanged += OnThemeChanged;
+    }
+
+    private void BuildUserInterface()
+    {
+        // Main container
+        var mainPanel = new DockPanel
+        {
+            Margin = new Avalonia.Thickness(10)
+        };
+
+        // ---- Header Section ----
+        var headerPanel = new StackPanel
+        {
+            Margin = new Avalonia.Thickness(0, 0, 0, 15)
+        };
+        DockPanel.SetDock(headerPanel, Dock.Top);
+
+        headerPanel.Children.Add(new TextBlock
+        {
+            Text = "Sample Application",
+            FontSize = 20,
+            FontWeight = FontWeight.Bold,
+            Foreground = new SolidColorBrush(AccentManager.Instance.CurrentTheme.PrimaryColor)
+        });
+
+        headerPanel.Children.Add(new TextBlock
+        {
+            Text = "This is a template for creating DOSI applications.",
+            FontSize = 12,
+            Foreground = Brushes.Gray,
+            Margin = new Avalonia.Thickness(0, 5, 0, 0)
+        });
+
+        mainPanel.Children.Add(headerPanel);
+
+        // ---- Input Section ----
+        var inputPanel = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Margin = new Avalonia.Thickness(0, 0, 0, 10),
+            Spacing = 10
+        };
+        DockPanel.SetDock(inputPanel, Dock.Top);
+
+        _inputTextBox = new DosiTextBox
+        {
+            PlaceholderText = "Enter an item...",
+            Width = 300
+        };
+        inputPanel.Children.Add(_inputTextBox);
+
+        var addButton = new Button
+        {
+            Content = "Add Item",
+            Padding = new Avalonia.Thickness(15, 5)
+        };
+        addButton.Click += OnAddItemClick;
+        inputPanel.Children.Add(addButton);
+
+        mainPanel.Children.Add(inputPanel);
+
+        // ---- Status Bar Section ----
+        _statusLabel = new TextBlock
+        {
+            Text = "Ready",
+            FontSize = 11,
+            Foreground = Brushes.Gray,
+            Margin = new Avalonia.Thickness(0, 10, 0, 0)
+        };
+        DockPanel.SetDock(_statusLabel, Dock.Bottom);
+        mainPanel.Children.Add(_statusLabel);
+
+        // ---- List Section (fills remaining space) ----
+        var listPanel = new Border
+        {
+            BorderBrush = Brushes.LightGray,
+            BorderThickness = new Avalonia.Thickness(1),
+            CornerRadius = new Avalonia.CornerRadius(4)
+        };
+
+        _itemListBox = new DosiListBox
+        {
+            Height = 200
+        };
+        
+        // Add some sample items
+        _itemListBox.AddItem("Sample Item 1");
+        _itemListBox.AddItem("Sample Item 2");
+        _itemListBox.AddItem("Sample Item 3");
+        
+        _itemListBox.SelectionChanged += OnListSelectionChanged;
+
+        listPanel.Child = _itemListBox;
+        mainPanel.Children.Add(listPanel);
+
+        // Set the window content
+        WindowContent = mainPanel;
+    }
+
+    private void OnAddItemClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (_inputTextBox == null || _itemListBox == null || _statusLabel == null)
+            return;
+
+        var text = _inputTextBox.Text?.Trim();
+        if (string.IsNullOrEmpty(text))
+        {
+            _statusLabel.Text = "Please enter an item name.";
+            _statusLabel.Foreground = Brushes.Red;
+            return;
+        }
+
+        _itemListBox.AddItem(text);
+        _inputTextBox.Text = string.Empty;
+        _statusLabel.Text = $"Added: {text}";
+        _statusLabel.Foreground = Brushes.Green;
+    }
+
+    private void OnListSelectionChanged(object? sender, EventArgs e)
+    {
+        if (_itemListBox == null || _statusLabel == null)
+            return;
+
+        var selected = _itemListBox.SelectedItem;
+        if (selected != null)
+        {
+            _statusLabel.Text = $"Selected: {selected}";
+            _statusLabel.Foreground = Brushes.Blue;
+        }
+    }
+
+    private void OnThemeChanged(object? sender, AccentTheme theme)
+    {
+        // Update UI elements when the theme changes
+        // The DosiWindow handles most theme updates automatically
+    }
+}
+
+// ============================================================================
+// STEP 4: Register your application (call this from your plugin loader)
+// ============================================================================
+public static class SampleApplicationLoader
+{
+    public static void Register()
+    {
+        ApplicationManager.Instance.RegisterApplication<SampleApplication>();
+    }
+}
+

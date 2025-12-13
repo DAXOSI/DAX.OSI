@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/DAX.OSI/App.axaml.cs">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/DAX.OSI/App.axaml.cs" />
+              <option name="originalContent" value="using Avalonia;&#10;using Avalonia.Controls.ApplicationLifetimes;&#10;using Avalonia.Markup.Xaml;&#10;&#10;namespace DAX.OSI;&#10;&#10;public partial class App : Application&#10;{&#10;    public override void Initialize()&#10;    {&#10;        AvaloniaXamlLoader.Load(this);&#10;    }&#10;&#10;    public override void OnFrameworkInitializationCompleted()&#10;    {&#10;        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)&#10;        {&#10;            desktop.MainWindow = new MainWindow();&#10;        }&#10;&#10;        base.OnFrameworkInitializationCompleted();&#10;    }&#10;}" />
+              <option name="updatedContent" value="using Avalonia;&#10;using Avalonia.Controls;&#10;using Avalonia.Controls.ApplicationLifetimes;&#10;using Avalonia.Styling;&#10;using Avalonia.Themes.Fluent;&#10;&#10;namespace DAX.OSI;&#10;&#10;public class App : Application&#10;{&#10;    public override void Initialize()&#10;    {&#10;        Styles.Add(new FluentTheme());&#10;    }&#10;&#10;    public override void OnFrameworkInitializationCompleted()&#10;    {&#10;        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)&#10;        {&#10;            desktop.MainWindow = new MainWindow();&#10;        }&#10;&#10;        base.OnFrameworkInitializationCompleted();&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/DAX.OSI/MainWindow.axaml.cs">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/DAX.OSI/MainWindow.axaml.cs" />
+              <option name="originalContent" value="using Avalonia.Controls;&#10;&#10;namespace DAX.OSI;&#10;&#10;public partial class MainWindow : Window&#10;{&#10;    public MainWindow()&#10;    {&#10;        InitializeComponent();&#10;    }&#10;}" />
+              <option name="updatedContent" value="using Avalonia.Controls;&#10;using Avalonia.Layout;&#10;&#10;namespace DAX.OSI;&#10;&#10;public class MainWindow : Window&#10;{&#10;    public MainWindow()&#10;    {&#10;        Title = &quot;DAX.OSI&quot;;&#10;        Width = 800;&#10;        Height = 450;&#10;&#10;        // Create main content&#10;        var mainStackPanel = new StackPanel&#10;        {&#10;            Orientation = Orientation.Vertical,&#10;            VerticalAlignment = VerticalAlignment.Center,&#10;            HorizontalAlignment = HorizontalAlignment.Center&#10;        };&#10;&#10;        var welcomeText = new TextBlock&#10;        {&#10;            Text = &quot;Welcome to Avalonia!&quot;&#10;        };&#10;&#10;        mainStackPanel.Children.Add(welcomeText);&#10;        Content = mainStackPanel;&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
